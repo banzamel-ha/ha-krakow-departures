@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Kraków Departures",
+        "description": "Type the stop name (case and Polish characters don't matter, e.g. \"rondo mog\" or \"sudol\"). The first search downloads the ZTP Kraków stop list, which may take a moment.",
+        "data": {
+          "query": "Stop name"
+        }
+      },
+      "stop": {
+        "title": "Choose a stop",
+        "description": "Found {count} matching stops. 🚋 tram, 🚌 bus, followed by the platform numbers.",
+        "data": {
+          "group": "Stop"
+        }
+      },
+      "platforms": {
+        "title": "{stop}",
+        "description": "Choose platforms (poles) and vehicle types. Leave everything selected to see all departures from this stop.",
+        "data": {
+          "platforms": "Platforms",
+          "types": "Vehicle types"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not download the stop list from gtfs.ztp.krakow.pl. Try again later.",
+      "no_results": "No stop matches this name.",
+      "no_platforms": "Select at least one platform.",
+      "no_types": "Select at least one vehicle type."
+    },
+    "abort": {
+      "already_configured": "This stop (with these platforms) is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Kraków Departures options",
+        "description": "Departure list settings for this stop.",
+        "data": {
+          "count": "Number of departures",
+          "horizon": "Time horizon (minutes)",
+          "lines": "Only these lines (empty = all)",
+          "platforms": "Platforms",
+          "types": "Vehicle types"
+        }
+      }
+    },
+    "error": {
+      "no_platforms": "Select at least one platform.",
+      "no_types": "Select at least one vehicle type."
+    }
+  },
+  "selector": {
+    "types": {
+      "options": {
+        "tram": "Tram",
+        "bus": "Bus"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_departure": {
+        "name": "Next departure"
+      },
+      "minutes": {
+        "name": "Minutes to departure"
+      }
+    }
+  },
+  "title": "Kraków Departures"
+}

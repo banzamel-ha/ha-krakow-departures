@@ -1,0 +1,75 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Odjazdy Kraków",
+        "description": "Wpisz nazwę przystanku (wielkość liter i polskie znaki nie mają znaczenia, np. \"rondo mog\" albo \"sudol\"). Pierwsze wyszukiwanie pobiera listę przystanków ZTP Kraków - może to chwilę potrwać.",
+        "data": {
+          "query": "Nazwa przystanku"
+        }
+      },
+      "stop": {
+        "title": "Wybierz przystanek",
+        "description": "Znaleziono pasujących przystanków: {count}. 🚋 tramwaj, 🚌 autobus, dalej numery słupków.",
+        "data": {
+          "group": "Przystanek"
+        }
+      },
+      "platforms": {
+        "title": "{stop}",
+        "description": "Wybierz słupki i typy pojazdów. Zostaw wszystko zaznaczone, żeby widzieć wszystkie odjazdy z przystanku.",
+        "data": {
+          "platforms": "Słupki",
+          "types": "Typy pojazdów"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie udało się pobrać listy przystanków z gtfs.ztp.krakow.pl. Spróbuj później.",
+      "no_results": "Żaden przystanek nie pasuje do tej nazwy.",
+      "no_platforms": "Wybierz co najmniej jeden słupek.",
+      "no_types": "Wybierz co najmniej jeden typ pojazdu."
+    },
+    "abort": {
+      "already_configured": "Ten przystanek (z tymi słupkami) jest już skonfigurowany."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje Odjazdów Kraków",
+        "description": "Ustawienia listy odjazdów z tego przystanku.",
+        "data": {
+          "count": "Liczba odjazdów",
+          "horizon": "Horyzont czasowy (minuty)",
+          "lines": "Tylko te linie (puste = wszystkie)",
+          "platforms": "Słupki",
+          "types": "Typy pojazdów"
+        }
+      }
+    },
+    "error": {
+      "no_platforms": "Wybierz co najmniej jeden słupek.",
+      "no_types": "Wybierz co najmniej jeden typ pojazdu."
+    }
+  },
+  "selector": {
+    "types": {
+      "options": {
+        "tram": "Tramwaj",
+        "bus": "Autobus"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_departure": {
+        "name": "Następny odjazd"
+      },
+      "minutes": {
+        "name": "Minuty do odjazdu"
+      }
+    }
+  },
+  "title": "Odjazdy Kraków"
+}

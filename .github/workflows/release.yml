@@ -1,0 +1,42 @@
+name: Release ZIP
+
+# Buduje krakow_departures.zip i dołącza go do wydania.
+# Automatycznie po opublikowaniu release albo ręcznie (Actions → Release ZIP → Run workflow) dla istniejącego tagu.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag wydania, np. v1.0.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Check manifest version
+        run: |
+          VERSION=$(jq -r .version custom_components/krakow_departures/manifest.json)
+          if [ "v$VERSION" != "$TAG" ]; then
+            echo "::error::manifest.json version ($VERSION) does not match tag ($TAG) - release points to the wrong commit"
+            exit 1
+          fi
+
+      - name: Build ZIP
+        run: |
+          cd custom_components
+          zip -r ../krakow_departures.zip krakow_departures -x '*/__pycache__/*'
+
+      - name: Upload to release
+        run: gh release upload "$TAG" krakow_departures.zip --clobber --repo "$GITHUB_REPOSITORY"

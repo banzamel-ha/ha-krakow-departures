@@ -1,0 +1,18 @@
+{
+  "domain": "krakow_departures",
+  "name": "Kraków Departures",
+  "after_dependencies": [
+    "lovelace"
+  ],
+  "codeowners": [
+    "@Banzamel"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/banzamel-ha/ha-krakow-departures",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/banzamel-ha/ha-krakow-departures/issues",
+  "version": "1.0.0"
+}
